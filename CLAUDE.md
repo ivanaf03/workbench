@@ -16,6 +16,6 @@ Per request:
 
 If the user wants to review before the commit, the worker prompt says: "Skip every commit step of solve-issue; leave the changes uncommitted."
 
-Worker prompt: "/solve-issue <N>. Approved plan: <plan>. Skip the approval stop. Before finishing run /simplify and verify-before-push. Never push or open a PR: stop with the commits on the branch and reply with branch, commits, verdict, non-obvious decisions, blockers."
+Worker prompt: "/ship-issue <N>. Approved plan: <plan>. Run /simplify before the hand-back. Reply with the ship-issue hand-back block." Add "run the tests" only when the user asks for it. After the user's OK, tell the worker to ship (push and PR).
 
 Never paste file contents into this session. Ask workers for conclusions only.

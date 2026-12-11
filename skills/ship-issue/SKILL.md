@@ -1,0 +1,59 @@
+---
+name: ship-issue
+description: Use when the user asks to take a requirement or an existing issue all the way to a pull request in an Innogando repo ("haz la issue", "do #N", "ship #N", "lleva esto a PR", "/ship-issue"), or when a workbench worker is told to run it on an issue number.
+argument-hint: "<issue number> | <requirements text>"
+---
+
+# Ship an issue
+
+The user's own end-to-end flow: requirement → issue → `solve-issue` → user review → push → PR. It wraps the repo's `solve-issue` skill and overrides it where the two differ. These overrides win over `solve-issue`, `verify-before-push` and the repo `AGENTS.md`.
+
+## The flow
+
+| Step | You do | Then |
+|---|---|---|
+| 1. Issue | Argument is text: draft the issue with the repo's issue form (`ai/shared/context/issue-writing.md`, `issue-placement.md`). Argument is a number: read it. | Draft → show it, **stop** until the user approves, then `gh issue create`. |
+| 2. Branch | `<type>/issue-<N>-<slug>` from `origin/develop` (default branch if no `develop`). Already on it in a worktree: keep it. | — |
+| 3. Plan | Issue drafted and approved in this session, or the prompt says "approved plan": its **What** is the plan, no stop. Otherwise: `solve-issue` Phase 2 plan, **stop** for approval. | — |
+| 4. Implement | `solve-issue` Phase 3, steps 1, 2 and 4: atomic conventional commits, `Refs #<N>`, explicit `git add`. Commit freely. | — |
+| 5. Hand back | Report the hand-back block below. **Stop.** | Wait for the user's OK. |
+| 6. Ship | After the OK: push the branch, open the PR with the template below, then report the PR URL. | Merge only if the user asks (`merge-pr`). |
+
+## What not to run
+
+Tests, emulators, manual checks, `verify-before-push` and `solve-issue` Phase 3 step 3 run only when the user asks in this session. Tests run in CI. Pre-commit hooks run on each commit as they are; a hook failure is fixed and committed, not skipped.
+
+Code generation (`build_runner`) and i18n sorting are part of producing the change: run them when the diff needs them.
+
+## Hand-back block (step 5)
+
+```
+#<N> ready on <branch>, not pushed
+Commits: <sha> <subject> (one per line)
+Changed: <files, one line>
+Done when: <each criterion: met / not met / needs CI>
+Decisions: <non-obvious choices, one line each>
+Not run: tests, analyze (CI runs them)
+Blockers: <none | what>
+```
+
+## PR (step 6)
+
+1. `git push -u origin <branch>`. If SSH fails with `publickey`, push over HTTPS: `git -c credential.helper= -c credential.helper='!gh auth git-credential' push https://github.com/<owner>/<repo>.git HEAD:refs/heads/<branch>`.
+2. Body: the org template, headings kept in order: `gh api repos/Innogando/.github/contents/.github/PULL_REQUEST_TEMPLATE.md --jq .content | base64 -d`. Use the repo's own `.github/PULL_REQUEST_TEMPLATE.md` instead when it exists. Replace each comment with content and drop the comments.
+   - **Linked issue:** `Closes https://github.com/<owner>/<repo>/issues/<N>`.
+   - **Evidence:** facts a reviewer can check: hooks that ran on commit, measured numbers, commands with their result. Tests: "run in CI" with no local result.
+   - **Checklist:** tick what applies; leave the rest unticked as written.
+   - Last line: `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
+3. `gh pr create --base <develop|default> --head <branch> --title "<conventional title>" --body-file <file> --assignee @me`.
+4. Report: PR URL, base, and that the PR links the issue.
+
+## Common mistakes
+
+| Mistake | Instead |
+|---|---|
+| Running `flutter test` / `pytest` "to be safe" | Not run. Say "tests run in CI" in the hand-back and Evidence. |
+| Pushing right after the last commit because `solve-issue` Phase 4 says so | Step 5 stops first. Push only after the user's OK. |
+| Filing the issue straight from the requirement | Show the draft, wait, then file. |
+| `pr-description` format (What / How to test / Notes) | The org template above. |
+| Reporting "uncommitted" or "tests pass" without checking | Read `git status` and `git log` before the hand-back; report only what ran. |
