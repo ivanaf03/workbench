@@ -14,7 +14,18 @@
       "Bash(orca agent read *)",
       "Bash(orca worktree ps *)",
       "Bash(orca skills get orchestration*)",
-      "Bash(orca orchestration *)"
+      "Bash(orca orchestration *)",
+      "Bash(orca skills get *)",
+      "Bash(orca agent-context)",
+      "Bash(orca agent show *)",
+      "Bash(orca repo list *)",
+      "Bash(gh search *)",
+      "Bash(gh label list *)",
+      "mcp__claude-artifacts__read_artifact",
+      "mcp__claude-artifacts__read_file",
+      "mcp__claude-artifacts__guide",
+      "mcp__claude-artifacts__get_artifact",
+      "mcp__claude_ai_Claude_Docs__read"
     ]
   }
 }
