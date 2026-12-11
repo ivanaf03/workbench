@@ -10,9 +10,9 @@ Per request:
 1. Question -> answer directly; read at most a few files.
 2. New idea -> superpowers:brainstorming with the user until an issue exists. Before creating it, read ../rumi-app/ai/shared/context/issue-placement.md and issue-writing.md.
 3. Open-ended or UI-heavy issue -> `bin/wt <repo> <N> <type> <slug>` (prompt defaults to /solve-issue N); the user works in that tab.
-4. Agreed issue with an approved plan -> `bin/wt <repo> <N> <type> <slug> "<worker prompt>"`. Independent issues in parallel.
-5. Cross-repo -> rumi-api first; rumi-app once the API branch is ready.
-6. Track workers with `orca agent list --json` and `orca agent read <id> --json`. Report one line per issue: branch ready or blocker.
+4. Agreed issue with an approved plan -> supervised worker via the orchestration skill: `bin/wt <repo> <N> <type> <slug> --no-agent` prints the worktree dir, then `orca orchestration worker-start --environment local --worktree path:<dir> --agent claude --task-title "<repo>#<N>" --spec-file <file with worker prompt>`. Independent issues in parallel, at most 4 at once.
+5. Cross-repo -> rumi-api first; start the rumi-app worker after the API worker reports done.
+6. Never poll: end the turn and let Orca wake you. Answer worker questions with `orca orchestration reply` when the plan covers it, else ask the user. Report one line per issue: branch ready or blocker.
 
 Worker prompt: "/solve-issue <N>. Approved plan: <plan>. Skip the approval stop. Before finishing run /simplify and verify-before-push. Never push or open a PR: stop with the commits on the branch and reply with branch, commits, verdict, non-obvious decisions, blockers."
 

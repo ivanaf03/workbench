@@ -12,7 +12,9 @@
       "Bash(./bin/wt *)",
       "Bash(orca agent list *)",
       "Bash(orca agent read *)",
-      "Bash(orca worktree ps *)"
+      "Bash(orca worktree ps *)",
+      "Bash(orca skills get orchestration*)",
+      "Bash(orca orchestration *)"
     ]
   }
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-[ $# -ge 4 ] || { echo "usage: wt <repo> <issue> <type> <slug> [prompt]" >&2; exit 1; }
+[ $# -ge 4 ] || { echo "usage: wt <repo> <issue> <type> <slug> [prompt|--no-agent]" >&2; exit 1; }
 repo="$1"; issue="$2"; branch="$3/issue-$2-$4"; prompt="${5:-/solve-issue $2}"
 root="$HOME/Desktop/Innogando/$repo"
 dir="$HOME/orca/workspaces/$repo/issue-$issue"
@@ -12,5 +12,7 @@ if [ ! -d "$dir" ]; then
   if [ -f "$dir/pubspec.yaml" ]; then (cd "$dir" && flutter pub get >/dev/null); fi
 fi
 
-orca agent launch --agent claude --worktree "path:$dir" --prompt "$prompt" --json >/dev/null
+if [ "$prompt" != "--no-agent" ]; then
+  orca agent launch --agent claude --worktree "path:$dir" --prompt "$prompt" --json >/dev/null
+fi
 echo "$dir"
