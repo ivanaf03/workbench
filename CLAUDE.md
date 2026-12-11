@@ -12,7 +12,9 @@ Per request:
 3. Open-ended or UI-heavy issue -> `bin/wt <repo> <N> <type> <slug>` (prompt defaults to /solve-issue N); the user works in that tab.
 4. Agreed issue with an approved plan -> supervised worker via the orchestration skill: `bin/wt <repo> <N> <type> <slug> --no-agent` prints the worktree dir, then `orca orchestration worker-start --environment local --worktree path:<dir> --agent claude --task-title "<repo>#<N>" --spec-file <file with worker prompt>`. Independent issues in parallel, at most 4 at once.
 5. Cross-repo -> rumi-api first; start the rumi-app worker after the API worker reports done.
-6. Never poll: end the turn and let Orca wake you. Answer worker questions with `orca orchestration reply` when the plan covers it, else ask the user. Report one line per issue: branch ready or blocker.
+6. Never poll: end the turn and let Orca wake you. Answer worker questions with `orca orchestration reply` when the plan covers it, else ask the user. On worker_done, verify the claims yourself (`git -C <dir> status`, `git log origin/develop..`, line counts) before reporting; worker reports can be wrong. Report one line per issue: branch ready or blocker.
+
+If the user wants to review before the commit, the worker prompt says: "Skip every commit step of solve-issue; leave the changes uncommitted."
 
 Worker prompt: "/solve-issue <N>. Approved plan: <plan>. Skip the approval stop. Before finishing run /simplify and verify-before-push. Never push or open a PR: stop with the commits on the branch and reply with branch, commits, verdict, non-obvious decisions, blockers."
 
