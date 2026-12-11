@@ -1,0 +1,7 @@
+{
+  "model": "opus",
+  "permissions": {
+    "additionalDirectories": ["../rumi-app", "../rumi-api", "../design-system", "../.worktrees"],
+    "allow": ["Bash(./bin/wt *)", "Bash(~/Desktop/Innogando/workbench/bin/wt *)"]
+  }
+}

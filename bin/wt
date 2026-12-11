@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+repo="$1"; issue="$2"; slug="${3:-work}"; mode="${4:-}"
+root="$HOME/Desktop/Innogando/$repo"
+dir="$HOME/Desktop/Innogando/.worktrees/$repo-$issue"
+git -C "$root" fetch -q origin
+[ -d "$dir" ] || git -C "$root" worktree add -q -b "feat/$issue-$slug" "$dir" "origin/${BASE:-develop}"
+cd "$dir"
+if [ -f pubspec.yaml ]; then flutter pub get >/dev/null; fi
+if [ "$mode" = "--no-claude" ]; then echo "$dir"; exit 0; fi
+exec claude "/solve-issue $issue"
