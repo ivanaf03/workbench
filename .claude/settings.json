@@ -1,7 +1,18 @@
 {
   "model": "opus",
   "permissions": {
-    "additionalDirectories": ["../rumi-app", "../rumi-api", "../design-system", "../.worktrees"],
-    "allow": ["Bash(./bin/wt *)", "Bash(~/Desktop/Innogando/workbench/bin/wt *)"]
+    "additionalDirectories": [
+      "/Users/ivanalvarezfernandez/Desktop/Innogando/rumi-app",
+      "/Users/ivanalvarezfernandez/Desktop/Innogando/rumi-api",
+      "/Users/ivanalvarezfernandez/Desktop/Innogando/design-system",
+      "/Users/ivanalvarezfernandez/orca/workspaces"
+    ],
+    "allow": [
+      "Bash(bin/wt *)",
+      "Bash(./bin/wt *)",
+      "Bash(orca agent list *)",
+      "Bash(orca agent read *)",
+      "Bash(orca worktree ps *)"
+    ]
   }
 }

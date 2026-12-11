@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
-repo="$1"; issue="$2"; slug="${3:-work}"; mode="${4:-}"
+[ $# -ge 4 ] || { echo "usage: wt <repo> <issue> <type> <slug> [prompt]" >&2; exit 1; }
+repo="$1"; issue="$2"; branch="$3/issue-$2-$4"; prompt="${5:-/solve-issue $2}"
 root="$HOME/Desktop/Innogando/$repo"
-dir="$HOME/Desktop/Innogando/.worktrees/$repo-$issue"
-git -C "$root" fetch -q origin
-[ -d "$dir" ] || git -C "$root" worktree add -q -b "feat/$issue-$slug" "$dir" "origin/${BASE:-develop}"
-cd "$dir"
-if [ -f pubspec.yaml ]; then flutter pub get >/dev/null; fi
-if [ "$mode" = "--no-claude" ]; then echo "$dir"; exit 0; fi
-exec claude "/solve-issue $issue"
+dir="$HOME/orca/workspaces/$repo/issue-$issue"
+
+if [ ! -d "$dir" ]; then
+  git -C "$root" fetch -q origin
+  orca worktree create --repo "path:$root" --name "issue-$issue" --branch "$branch" \
+    --base-branch "origin/${BASE:-develop}" --issue "$issue" --no-parent --json >/dev/null
+  if [ -f "$dir/pubspec.yaml" ]; then (cd "$dir" && flutter pub get >/dev/null); fi
+fi
+
+orca agent launch --agent claude --worktree "path:$dir" --prompt "$prompt" --json >/dev/null
+echo "$dir"
