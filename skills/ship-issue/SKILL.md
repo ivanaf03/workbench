@@ -12,7 +12,7 @@ The user's own end-to-end flow: requirement → issue → `solve-issue` → user
 
 | Step | You do | Then |
 |---|---|---|
-| 1. Issue | Argument is text: draft the issue with the repo's issue form (`ai/shared/context/issue-writing.md`, `issue-placement.md`). Argument is a number: read it. | Draft → show it, **stop** until the user approves, then `gh issue create`. |
+| 1. Issue | Argument is text: draft the issue with the repo's issue form (`ai/shared/context/issue-writing.md`, `issue-placement.md`). Argument is a number: read it. | Draft → show it, **stop** until the user approves, then `gh issue create --assignee @me`. Existing issue: `gh issue edit <N> --add-assignee @me`. |
 | 2. Branch | `<type>/issue-<N>-<slug>` from `origin/develop` (default branch if no `develop`). Already on it in a worktree: keep it. | — |
 | 3. Plan | Issue drafted and approved in this session, or the prompt says "approved plan": its **What** is the plan, no stop. Otherwise: `solve-issue` Phase 2 plan, **stop** for approval. | — |
 | 4. Implement | `solve-issue` Phase 3, steps 1, 2 and 4: atomic conventional commits, `Refs #<N>`, explicit `git add`. Commit freely. | — |
@@ -39,14 +39,15 @@ Blockers: <none | what>
 
 ## PR (step 6)
 
-1. `git push -u origin <branch>`. If SSH fails with `publickey`, push over HTTPS: `git -c credential.helper= -c credential.helper='!gh auth git-credential' push https://github.com/<owner>/<repo>.git HEAD:refs/heads/<branch>`.
-2. Body: the org template, headings kept in order: `gh api repos/Innogando/.github/contents/.github/PULL_REQUEST_TEMPLATE.md --jq .content | base64 -d`. Use the repo's own `.github/PULL_REQUEST_TEMPLATE.md` instead when it exists. Replace each comment with content and drop the comments.
+1. Link the branch to the issue before the first push: `gh issue develop <N> --name <branch> --base <develop|default>`. It creates the remote branch at the base and links it under the issue's Development. If it says the branch exists, go on.
+2. `git push -u origin <branch>`. If SSH fails with `publickey`, push over HTTPS: `git -c credential.helper= -c credential.helper='!gh auth git-credential' push https://github.com/<owner>/<repo>.git HEAD:refs/heads/<branch>`.
+3. Body: the org template, headings kept in order: `gh api repos/Innogando/.github/contents/.github/PULL_REQUEST_TEMPLATE.md --jq .content | base64 -d`. Use the repo's own `.github/PULL_REQUEST_TEMPLATE.md` instead when it exists. Replace each comment with content and drop the comments.
    - **Linked issue:** `Closes https://github.com/<owner>/<repo>/issues/<N>`.
    - **Evidence:** facts a reviewer can check: hooks that ran on commit, measured numbers, commands with their result. Tests: "run in CI" with no local result.
    - **Checklist:** tick what applies; leave the rest unticked as written.
    - Last line: `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
-3. `gh pr create --base <develop|default> --head <branch> --title "<conventional title>" --body-file <file> --assignee @me`.
-4. Report: PR URL, base, and that the PR links the issue.
+4. `gh pr create --base <develop|default> --head <branch> --title "<conventional title>" --body-file <file> --assignee @me`.
+5. Report: PR URL, base, that the issue is assigned to the user and the branch is linked to it.
 
 ## Common mistakes
 
