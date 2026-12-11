@@ -39,7 +39,7 @@ Blockers: <none | what>
 
 ## PR (step 6)
 
-1. Link the branch to the issue before the first push: `gh issue develop <N> --name <branch> --base <develop|default>`. It creates the remote branch at the base and links it under the issue's Development. If it says the branch exists, go on.
+1. Link the branch to the issue before the first push: `bash ~/Desktop/Innogando/workbench/bin/link-branch <owner/repo> <N> <branch> <develop|default>`. It creates the remote branch at the base, linked under the issue's Development; the push then fast-forwards it. Exit 2 means the branch already exists and cannot be linked by API: tell the user to link it from the PR sidebar. `Closes #N` does not link it when the base is `develop`.
 2. `git push -u origin <branch>`. If SSH fails with `publickey`, push over HTTPS: `git -c credential.helper= -c credential.helper='!gh auth git-credential' push https://github.com/<owner>/<repo>.git HEAD:refs/heads/<branch>`.
 3. Body: the org template, headings kept in order: `gh api repos/Innogando/.github/contents/.github/PULL_REQUEST_TEMPLATE.md --jq .content | base64 -d`. Use the repo's own `.github/PULL_REQUEST_TEMPLATE.md` instead when it exists. Replace each comment with content and drop the comments.
    - **Linked issue:** `Closes https://github.com/<owner>/<repo>/issues/<N>`.
