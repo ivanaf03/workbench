@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+url="https://github.com/ivanaf03/workbench.git"
+
+[ "$(git -C "$root" branch --show-current)" = main ] || { echo "publish: not on main" >&2; exit 1; }
+git -C "$root" -c credential.helper= -c credential.helper='!gh auth git-credential' push -q "$url" main:main
+git -C "$root" -c credential.helper= -c credential.helper='!gh auth git-credential' fetch -q "$url" main:refs/remotes/origin/main
+git -C "$root" status -sb | head -1

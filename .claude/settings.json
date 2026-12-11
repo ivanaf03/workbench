@@ -10,6 +10,8 @@
     "allow": [
       "Bash(bin/wt *)",
       "Bash(./bin/wt *)",
+      "Bash(bin/publish)",
+      "Bash(bin/link-branch *)",
       "Bash(orca agent list *)",
       "Bash(orca agent read *)",
       "Bash(orca worktree ps *)",

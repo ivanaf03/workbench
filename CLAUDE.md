@@ -18,4 +18,6 @@ If the user wants to review before the commit, the worker prompt says: "Skip eve
 
 Worker prompt: "/ship-issue <N>. Approved plan: <plan>. Run /simplify before the hand-back. Reply with the ship-issue hand-back block." Add "run the tests" only when the user asks for it. After the user's OK, tell the worker to ship (push and PR).
 
+This repo (ivanaf03/workbench, personal) goes straight to main: commit, then `bin/publish`. Never use it for other repos.
+
 Never paste file contents into this session. Ask workers for conclusions only.
