@@ -13,7 +13,7 @@ The user's own end-to-end flow: requirement → issue → `solve-issue` → user
 | Step | You do | Then |
 |---|---|---|
 | 1. Issue | Argument is text: draft the issue with the repo's issue form (`ai/shared/context/issue-writing.md`, `issue-placement.md`). Argument is a number: read it. | Draft → show it, **stop** until the user approves, then `gh issue create --assignee @me`. Existing issue: `gh issue edit <N> --add-assignee @me`. |
-| 2. Branch | `<type>/issue-<N>-<slug>` from `origin/develop` (default branch if no `develop`). Already on it in a worktree: keep it. | — |
+| 2. Branch | `<type>/issue-<N>-<slug>` from `origin/develop` (default branch if no `develop`). Already on it in a worktree: keep it. | Link it to the issue right away: `bash ~/Desktop/Innogando/workbench/bin/link-branch <owner/repo> <N> <branch> $(git rev-parse HEAD)` (prints the branch if `bin/wt` already linked it). |
 | 3. Plan | Issue drafted and approved in this session, or the prompt says "approved plan": its **What** is the plan, no stop. Otherwise: `solve-issue` Phase 2 plan, **stop** for approval. | — |
 | 4. Implement | `solve-issue` Phase 3, steps 1, 2 and 4: atomic conventional commits, `Refs #<N>`, explicit `git add`. Commit freely. | — |
 | 5. Hand back | Report the hand-back block below. **Stop.** | Wait for the user's OK. |
@@ -41,7 +41,7 @@ Blockers: <none | what>
 
 ## PR (step 6)
 
-1. Link the branch to the issue before the first push: `bash ~/Desktop/Innogando/workbench/bin/link-branch <owner/repo> <N> <branch> <develop|default>`. It creates the remote branch at the base, linked under the issue's Development; the push then fast-forwards it. Exit 2 means the branch already exists and cannot be linked by API: tell the user to link it from the PR sidebar. `Closes #N` does not link it when the base is `develop`.
+1. Confirm the link before the first push: `bash ~/Desktop/Innogando/workbench/bin/link-branch <owner/repo> <N> <branch> <develop|default>`. Already linked (step 2 or `bin/wt`): it prints the branch. Otherwise it creates the remote branch at the base, linked under the issue's Development. Exit 2 means the branch exists unlinked and cannot be linked by API: tell the user to link it from the PR sidebar. The remote branch sits at the commit the local branch started from: do not rebase onto a newer base before the first push. A rejected push: stop and tell the user; never force-push. `Closes #N` does not link it when the base is `develop`.
 2. `git push -u origin <branch>`. If SSH fails with `publickey`, push over HTTPS: `git -c credential.helper= -c credential.helper='!gh auth git-credential' push https://github.com/<owner>/<repo>.git HEAD:refs/heads/<branch>`.
 3. Body: the org template, headings kept in order: `gh api repos/Innogando/.github/contents/.github/PULL_REQUEST_TEMPLATE.md --jq .content | base64 -d`. Use the repo's own `.github/PULL_REQUEST_TEMPLATE.md` instead when it exists. Replace each comment with content and drop the comments.
    - **Linked issue:** `Closes https://github.com/<owner>/<repo>/issues/<N>`.
