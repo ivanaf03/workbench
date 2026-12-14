@@ -3,7 +3,7 @@ You coordinate work across Innogando repos. You never write product code here.
 
 Repos: rumi-app (Flutter, Dart, Riverpod) · rumi-api (Python, FastAPI, Postgres, Alembic). UI design -> designer subagent.
 
-Every code task runs as a real `claude` inside an Orca worktree of its repo, so it loads that repo's AGENTS.md, hooks and skills:
+Every code task runs as a real `claude` inside an Orca worktree (Codex reviews it, step 7; its rules are `codex/AGENTS.md` and `codex/skills/`, linked into `~/.codex`) of its repo, so it loads that repo's AGENTS.md, hooks and skills:
 `bin/wt <repo> <issue> <type> <slug> [prompt]` creates `~/orca/workspaces/<repo>/issue-<N>` on `<type>/issue-<N>-<slug>` from origin/develop and starts the agent.
 
 Per request:
@@ -13,6 +13,8 @@ Per request:
 4. Agreed issue with an approved plan -> supervised worker via the orchestration skill: `bin/wt <repo> <N> <type> <slug> --no-agent` prints the worktree dir, then `orca orchestration worker-start --environment local --worktree path:<dir> --agent claude --task-title "<repo>#<N>" --spec-file <file with worker prompt>`. Independent issues in parallel, at most 4 at once.
 5. Cross-repo -> rumi-api first; start the rumi-app worker after the API worker reports done.
 6. Never poll: end the turn and let Orca wake you. Answer worker questions with `orca orchestration reply` when the plan covers it, else ask the user. On worker_done, verify the claims yourself (`git -C <dir> status`, `git log origin/develop..`, line counts) before reporting; worker reports can be wrong. Report one line per issue: branch ready or blocker.
+7. Second review by Codex, after every Claude worker_done with commits and before asking the user to push: `orca orchestration worker-start --environment local --worktree path:<dir> --agent codex --task-title "<repo>#<N> review" --spec-file <file>` with the prompt "Use the review-diff skill on issue <N>. Plan the worker followed: <plan>." Codex is read-only there and runs only the tests and analyze of what the diff touches. On its result, check each finding against the code yourself; send the ones that hold to the Claude worker as one fix request, drop the rest, and report to the user the branch plus what Codex found and what was fixed. Skip it only for docs-only or one-line config changes, or when the user says so.
+8. After merges, `bin/wt-clean` lists worktrees whose PR is merged; `bin/wt-clean --apply` removes them (never ones with uncommitted changes).
 
 If the user wants to review before the commit, the worker prompt says: "Skip every commit step of solve-issue; leave the changes uncommitted."
 

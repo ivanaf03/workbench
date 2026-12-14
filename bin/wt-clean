@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[ $# -le 1 ] || { echo "usage: wt-clean [--apply]" >&2; exit 1; }
+apply="${1:-}"
+
+for dir in "$HOME"/orca/workspaces/*/issue-*; do
+  [ -d "$dir" ] || continue
+  branch=$(git -C "$dir" branch --show-current 2>/dev/null) || continue
+  [ -n "$branch" ] || continue
+  slug=$(git -C "$dir" remote get-url origin | sed -E 's#^(git@github\.com:|https://github\.com/)##; s#\.git$##')
+  pr=$(gh pr list --repo "$slug" --head "$branch" --state merged --json number --jq '.[0].number // empty')
+  if [ -z "$pr" ]; then
+    echo "keep   $dir ($branch: no merged PR)"
+    continue
+  fi
+  if [ -n "$(git -C "$dir" status --porcelain)" ]; then
+    echo "keep   $dir ($branch: merged in #$pr but has uncommitted changes)"
+    continue
+  fi
+  if [ "$apply" = "--apply" ]; then
+    orca worktree rm --worktree "path:$dir" --delete-branch >/dev/null
+    echo "removed $dir ($branch, merged in #$pr)"
+  else
+    echo "remove $dir ($branch, merged in #$pr)"
+  fi
+done
+[ "$apply" = "--apply" ] || echo "dry run: rerun with --apply to remove"

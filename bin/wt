@@ -9,10 +9,10 @@ if [ ! -d "$dir" ]; then
   git -C "$root" fetch -q origin
   orca worktree create --repo "path:$root" --name "issue-$issue" --branch "$branch" \
     --base-branch "origin/${BASE:-develop}" --issue "$issue" --no-parent --json >/dev/null
-  if [ -f "$dir/pubspec.yaml" ]; then (cd "$dir" && flutter pub get >/dev/null); fi
   slug=$(git -C "$root" remote get-url origin | sed -E 's#^(git@github\.com:|https://github\.com/)##; s#\.git$##')
   "$(dirname "$0")/link-branch" "$slug" "$issue" "$branch" "$(git -C "$dir" rev-parse HEAD)" >/dev/null \
     || echo "wt: could not link $branch to issue #$issue" >&2
+  if [ -f "$dir/pubspec.yaml" ]; then (cd "$dir" && flutter pub get >/dev/null); fi
 fi
 
 if [ "$prompt" != "--no-agent" ]; then
