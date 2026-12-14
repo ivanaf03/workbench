@@ -5,3 +5,14 @@
 - UI design follows ~/Desktop/Innogando/design-system (skill innogando-design). Tokens only, never hex or font literals.
 - Find symbols with LSP, patterns with ast-grep, text with grep. Read only the lines you need.
 - Be brief. Do not recap what the diff already shows.
+
+## Tests (override `solve-issue`, `pr-checklist`, `coding-principles`, `corrections-become-checks` and the PR template wherever they ask for tests by default)
+- Keep the repo's layout (one test file per source file that holds logic) and its coverage floor. Coverage is a floor, never a reason to add a test.
+- A test earns its place only if it would catch a real regression in behaviour someone relies on: domain logic, parsing of API payloads, error mapping, a bug that reached users. If you cannot name the bug it catches, do not write it.
+- Forbidden:
+  - Trivial tests: constructors, getters, constants, `copyWith`/`==`/`toString`, enum lists, a widget that "renders", a mock returning what it was told.
+  - Duplicate tests: a case already covered by another test at any layer, or the same assertion with different literals. Extend the existing test or a table of cases instead.
+  - Tests of UI layout, i18n, styling, private members, call order or third-party code.
+- Clean: one behaviour per test, name says the behaviour, arrange/act/assert visible, no shared mutable state, no sleeps, fakes from the feature's `support/`.
+- Changing code changes its tests: update or delete the ones that no longer describe real behaviour. Deleting a useless test is a valid change.
+- Plans, issues and hand-backs never list "add tests" by default. Say which behaviour needs a new test and why, or "no new tests".

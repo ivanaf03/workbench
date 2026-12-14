@@ -16,7 +16,7 @@ Per request:
 
 If the user wants to review before the commit, the worker prompt says: "Skip every commit step of solve-issue; leave the changes uncommitted."
 
-Worker prompt: "/ship-issue <N>. Approved plan: <plan>. Run /simplify before the hand-back. Reply with the ship-issue hand-back block." Add "run the tests" only when the user asks for it. After the user's OK, tell the worker to ship (push and PR).
+Worker prompt: "/ship-issue <N>. Approved plan: <plan>. Run /simplify before the hand-back. Reply with the ship-issue hand-back block." Add "run the tests" only when the user asks for it. Plans and issue criteria never ask for tests by default; name a test only for a behaviour whose regression it would catch (personal-rules.md, Tests). After the user's OK, tell the worker to ship (push and PR).
 
 This repo (ivanaf03/workbench, personal) goes straight to main: commit, then `bin/publish`. Never use it for other repos.
 
