@@ -9,3 +9,4 @@
    - The linked branch exists on the remote at the commit the local branch started from, so the first push fast-forwards. Do not rebase the branch onto a newer base before that push. If the push is rejected, stop and tell me; never force-push.
    - Make sure the issue is assigned to me: `gh issue edit <N> --add-assignee @me`.
    - `gh pr create ... --assignee @me` with `Closes #N` in the body.
+7. A linked branch is not a linked PR. The issue only shows the PR (purple once merged) when the PR is linked from the issue's Development sidebar, and GitHub has no API for that when the base is `develop`. Right after opening the PR, tell me in one line per PR: `<issue URL> ← PR #M`, so I link it. Never report an issue as linked until its PR shows there (`closedByPullRequestsReferences` in GraphQL).
