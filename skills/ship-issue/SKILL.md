@@ -17,7 +17,7 @@ The user's own end-to-end flow: requirement → issue → `solve-issue` → user
 | 3. Plan | Issue drafted and approved in this session, or the prompt says "approved plan": its **What** is the plan, no stop. Otherwise: `solve-issue` Phase 2 plan, **stop** for approval. | — |
 | 4. Implement | `solve-issue` Phase 3, steps 1, 2 and 4: atomic conventional commits, `Refs #<N>`, explicit `git add`. Commit freely. | — |
 | 5. Hand back | Report the hand-back block below. **Stop.** | Wait for the user's OK. |
-| 6. Ship | After the OK: push the branch, open the PR with the template below, then report the PR URL. | Merge only if the user asks (`merge-pr`). |
+| 6. Ship | After the OK: push the branch, open the PR with the template below, link it to the issue with `link-pr`, then report the PR URL. | Merge only if the user asks (`merge-pr`). |
 
 ## What not to run
 
@@ -49,7 +49,8 @@ Blockers: <none | what>
    - **Checklist:** tick what applies; leave the rest unticked as written.
    - Last line: `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
 4. `gh pr create --base <develop|default> --head <branch> --title "<conventional title>" --body-file <file> --assignee @me`.
-5. Report: PR URL, base, that the issue is assigned to the user and the branch is linked to it.
+5. Link the PR to the issue right away: `bash ~/Desktop/Innogando/workbench/bin/link-pr <owner/repo> <N> <PR>`. It prints `<owner/repo>#<N> <- PR #M` once GitHub shows the link. If it fails, tell the user `<issue URL> ← PR #M` so they link it from the issue's Development sidebar.
+6. Report: PR URL, base, that the issue is assigned to the user, and that the branch and the PR are linked to it.
 
 ## Common mistakes
 
@@ -59,5 +60,6 @@ Blockers: <none | what>
 | Running `flutter test` / `pytest` "to be safe" | Not run. Say "tests run in CI" in the hand-back and Evidence. |
 | Pushing right after the last commit because `solve-issue` Phase 4 says so | Step 5 stops first. Push only after the user's OK. |
 | Filing the issue straight from the requirement | Show the draft, wait, then file. |
+| Counting on `Closes #N` or the linked branch to link the PR | Run `link-pr` after `gh pr create`. |
 | `pr-description` format (What / How to test / Notes) | The org template above. |
 | Reporting "uncommitted" or "tests pass" without checking | Read `git status` and `git log` before the hand-back; report only what ran. |
