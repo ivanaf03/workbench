@@ -29,5 +29,18 @@
       "mcp__claude-artifacts__get_artifact",
       "mcp__claude_ai_Claude_Docs__read"
     ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/context-size",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
   }
 }

@@ -20,6 +20,12 @@ If the user wants to review before the commit, the worker prompt says: "Skip eve
 
 Worker prompt: "/ship-issue <N>. Approved plan: <plan>. Run /simplify before the hand-back. Reply with the ship-issue hand-back block." Add "run the tests" only when the user asks for it. Plans and issue criteria never ask for tests by default; name a test only for a behaviour whose regression it would catch (personal-rules.md, Tests). After the user's OK, tell the worker to ship (push and PR).
 
+## Long conversations
+Every step rereads the whole conversation, so long ones are what costs most. A hook (`.claude/hooks/context-size`) tells you the context size on each message once it passes 150k tokens. When it does:
+- Recommend `/clear` at the end of your answer when the topic is closed: nothing running, no worker or PR check that will wake this conversation, no question waiting for the user. Also when the user starts an unrelated topic.
+- Otherwise do not recommend it. If the user asks, say what is still running and when it will be a good moment.
+- Recommend it once per closed topic, in one or two lines, with the context size and a message ready to paste in the new conversation: what is done, what is next, and the issue and PR links. Save to memory first any decision that is written nowhere else.
+
 This repo (ivanaf03/workbench, personal) goes straight to main: commit, then `bin/publish`. Never use it for other repos.
 
 Never paste file contents into this session. Ask workers for conclusions only.

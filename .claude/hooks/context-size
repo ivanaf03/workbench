@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+limit="${CLEAR_HINT_TOKENS:-150000}"
+input="$(cat)"
+[ -z "$(jq -r '.agent_id // empty' <<<"$input")" ] || exit 0
+transcript="$(jq -r '.transcript_path // empty' <<<"$input")"
+[ -f "$transcript" ] || exit 0
+
+tokens="$(tail -n 200 "$transcript" | jq -rn '
+  last(inputs | select(.type == "assistant" and (.isSidechain | not)) | .message.usage | select(.)
+    | .input_tokens + (.cache_read_input_tokens // 0) + (.cache_creation_input_tokens // 0)) // 0' 2>/dev/null || echo 0)"
+[ "${tokens:-0}" -ge "$limit" ] || exit 0
+
+jq -n --arg size "$((tokens / 1000))k" --arg limit "$((limit / 1000))k" '{hookSpecificOutput: {
+  hookEventName: "UserPromptSubmit",
+  additionalContext: "Context size of this conversation: \($size) tokens, above the \($limit) limit. The \"Long conversations\" section of CLAUDE.md applies."
+}}'
