@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+runs="$(cd "$(dirname "$0")/.." && pwd)/runs"
+
+field() { sed -n "s/^$1: //p" "$2"; }
+
+found=0
+for state in "$runs"/*/state.md; do
+  [ -f "$state" ] || continue
+  found=1
+  line="$(field repo "$state")#$(field issue "$state")  [$(field stage "$state")]"
+  for key in branch pr blocker; do
+    value="$(field "$key" "$state")"
+    [ -z "$value" ] || line="$line  $key=$value"
+  done
+  echo "$line"
+done
+[ "$found" = 1 ] || echo "no runs"

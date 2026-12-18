@@ -2,6 +2,7 @@
 set -euo pipefail
 [ $# -le 1 ] || { echo "usage: wt-clean [--apply]" >&2; exit 1; }
 apply="${1:-}"
+runs="$(cd "$(dirname "$0")/.." && pwd)/runs"
 
 for dir in "$HOME"/orca/workspaces/*/issue-*; do
   [ -d "$dir" ] || continue
@@ -19,6 +20,7 @@ for dir in "$HOME"/orca/workspaces/*/issue-*; do
   fi
   if [ "$apply" = "--apply" ]; then
     orca worktree rm --worktree "path:$dir" --delete-branch >/dev/null
+    rm -rf "$runs/$(basename "$(dirname "$dir")")-${dir##*/issue-}"
     echo "removed $dir ($branch, merged in #$pr)"
   else
     echo "remove $dir ($branch, merged in #$pr)"

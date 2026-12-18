@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[ $# -ge 3 ] || { echo "usage: spec <repo> <issue> <build|review|ship> [extra line ...]" >&2; exit 1; }
+repo="$1"; issue="$2"; kind="$3"; shift 3
+dir="$(cd "$(dirname "$0")/.." && pwd)/runs/$repo-$issue"
+
+need() { [ -s "$dir/$1" ] || { echo "spec: missing $dir/$1" >&2; exit 1; }; }
+
+case "$kind" in
+  build)
+    need plan.md
+    printf '/ship-issue %s. Approved plan:\n\n' "$issue"
+    cat "$dir/plan.md"
+    printf '\nRun /simplify before the hand-back. Reply with the ship-issue hand-back block.\n'
+    ;;
+  review)
+    need plan.md
+    printf 'Use the review-diff skill on issue %s. Plan the worker followed:\n\n' "$issue"
+    cat "$dir/plan.md"
+    ;;
+  ship)
+    need handback.md
+    printf '/ship-issue %s ship. The user approved the branch. Hand-back of the build:\n\n' "$issue"
+    cat "$dir/handback.md"
+    ;;
+  *) echo "spec: unknown kind $kind" >&2; exit 1 ;;
+esac
+for line in "$@"; do printf '%s\n' "$line"; done
