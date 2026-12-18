@@ -1,7 +1,7 @@
 ---
 name: ship-issue
 description: Use when the user asks to take a requirement or an existing issue all the way to a pull request in an Innogando repo ("haz la issue", "do #N", "ship #N", "lleva esto a PR", "/ship-issue"), or when a workbench worker is told to run it on an issue number.
-argument-hint: "<issue number> | <requirements text>"
+argument-hint: "<issue number> [ship] | <requirements text>"
 ---
 
 # Ship an issue
@@ -18,6 +18,8 @@ The user's own end-to-end flow: requirement → issue → `solve-issue` → user
 | 4. Implement | `solve-issue` Phase 3, steps 1, 2 and 4: atomic conventional commits, `Refs #<N>`, explicit `git add`. Commit freely. | — |
 | 5. Hand back | Report the hand-back block below. **Stop.** | Wait for the user's OK. |
 | 6. Ship | After the OK: push the branch, open the PR with the template below, link it to the issue with `link-pr`, then report the PR URL. | Merge only if the user asks (`merge-pr`). |
+
+**`<N> ship`:** the user already approved the branch you are on. Skip steps 1 to 5 and run step 6 only. The prompt carries the build's hand-back block: use it for the PR body (Evidence, decisions) instead of re-reading the diff.
 
 ## What not to run
 
