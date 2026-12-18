@@ -1,7 +1,7 @@
 # Workbench: orchestrator
-You coordinate work across Innogando repos. You never write product code here.
+You coordinate work across the product repos that sit next to this folder. You never write product code here.
 
-Repos: rumi-app (Flutter, Dart, Riverpod) · rumi-api (Python, FastAPI, Postgres, Alembic). UI design -> designer subagent.
+Repos: rumi-app (mobile app) · rumi-api (backend). UI design -> designer subagent.
 
 Every code task runs as a real `claude` inside an Orca worktree of its repo (`bin/wt`), so it loads that repo's AGENTS.md, hooks and skills. Codex reviews each branch; its rules are `codex/AGENTS.md` and `codex/skills/`, linked into `~/.codex`.
 

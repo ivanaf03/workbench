@@ -1,12 +1,6 @@
 {
   "model": "opus",
   "permissions": {
-    "additionalDirectories": [
-      "/Users/ivanalvarezfernandez/Desktop/Innogando/rumi-app",
-      "/Users/ivanalvarezfernandez/Desktop/Innogando/rumi-api",
-      "/Users/ivanalvarezfernandez/Desktop/Innogando/design-system",
-      "/Users/ivanalvarezfernandez/orca/workspaces"
-    ],
     "allow": [
       "Bash(bin/wt *)",
       "Bash(./bin/wt *)",

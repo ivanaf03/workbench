@@ -2,7 +2,7 @@
 set -euo pipefail
 [ $# -ge 4 ] || { echo "usage: wt <repo> <issue> <type> <slug> [prompt|--no-agent]" >&2; exit 1; }
 repo="$1"; issue="$2"; branch="$3/issue-$2-$4"; prompt="${5:-/solve-issue $2}"
-root="$HOME/Desktop/Innogando/$repo"
+root="$(cd "$(dirname "$0")/../.." && pwd)/$repo"
 dir="$HOME/orca/workspaces/$repo/issue-$issue"
 
 if [ ! -d "$dir" ]; then

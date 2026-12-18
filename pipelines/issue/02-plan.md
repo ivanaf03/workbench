@@ -3,7 +3,7 @@
 ## Inputs
 | Source | Location | Scope | Why |
 |---|---|---|---|
-| Issue | `gh issue view <N> --repo Innogando/<repo>` | body | criteria |
+| Issue | `gh issue view <N> --repo <owner>/<repo>` | body | criteria |
 | Code | Explore subagent in `../<repo>` | conclusions only, never file dumps | which files change |
 | Tests rule | `personal-rules.md` | Tests | which tests, if any |
 

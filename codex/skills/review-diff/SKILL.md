@@ -1,6 +1,6 @@
 ---
 name: review-diff
-description: Use when asked to review the branch a Claude worker just finished in an Innogando worktree ("review-diff <issue>", "revisa la rama", "second review"), before the user pushes it.
+description: Use when asked to review the branch a Claude worker just finished in an Orca worktree ("review-diff <issue>", "revisa la rama", "second review"), before the user pushes it.
 ---
 
 # Review a finished branch
@@ -19,7 +19,7 @@ The issue number. You are already in its worktree (`git branch --show-current` i
    - **Correctness:** does each criterion hold? Edge cases, null/empty, errors, async races, state that is not reset, platforms (web/mobile) the change affects.
    - **Regressions:** other callers or screens that change behaviour without the issue asking for it.
    - **Rules:** `personal-rules.md` and the repo `AGENTS.md` / `ai/` conventions. Tests rule in particular: flag trivial, duplicate or UI tests, and a bug fix without the regression test its issue asks for.
-   - **Security:** secrets, auth, injection, data of other farms.
+   - **Security:** secrets, auth, injection, data of other tenants.
 4. Verify, only for what the diff touches:
    - Flutter: `dart analyze <touched lib/ and test/ paths>` and `flutter test <touched or directly related test files>`. If generated files are missing, run `dart run build_runner build --delete-conflicting-outputs` first.
    - Python: `ruff check <paths>` and `pytest <related test files>`.

@@ -1,6 +1,6 @@
 ---
 name: ship-issue
-description: Use when the user asks to take a requirement or an existing issue all the way to a pull request in an Innogando repo ("haz la issue", "do #N", "ship #N", "lleva esto a PR", "/ship-issue"), or when a workbench worker is told to run it on an issue number.
+description: Use when the user asks to take a requirement or an existing issue all the way to a pull request in one of the product repos ("haz la issue", "do #N", "ship #N", "lleva esto a PR", "/ship-issue"), or when a workbench worker is told to run it on an issue number.
 argument-hint: "<issue number> [ship] | <requirements text>"
 ---
 
@@ -45,7 +45,7 @@ Blockers: <none | what>
 
 1. Confirm the link before the first push: `bash ~/Desktop/Innogando/workbench/bin/link-branch <owner/repo> <N> <branch> <develop|default>`. Already linked (step 2 or `bin/wt`): it prints the branch. Otherwise it creates the remote branch at the base, linked under the issue's Development. Exit 2 means the branch exists unlinked and cannot be linked by API: tell the user to link it from the PR sidebar. The remote branch sits at the commit the local branch started from: do not rebase onto a newer base before the first push. A rejected push: stop and tell the user; never force-push. `Closes #N` does not link it when the base is `develop`.
 2. `git push -u origin <branch>`. If SSH fails with `publickey`, push over HTTPS: `git -c credential.helper= -c credential.helper='!gh auth git-credential' push https://github.com/<owner>/<repo>.git HEAD:refs/heads/<branch>`.
-3. Body: the org template, headings kept in order: `gh api repos/Innogando/.github/contents/.github/PULL_REQUEST_TEMPLATE.md --jq .content | base64 -d`. Use the repo's own `.github/PULL_REQUEST_TEMPLATE.md` instead when it exists. Replace each comment with content and drop the comments.
+3. Body: the org template, headings kept in order: `gh api repos/<owner>/.github/contents/.github/PULL_REQUEST_TEMPLATE.md --jq .content | base64 -d`. Use the repo's own `.github/PULL_REQUEST_TEMPLATE.md` instead when it exists. Replace each comment with content and drop the comments.
    - **Linked issue:** `Closes https://github.com/<owner>/<repo>/issues/<N>`.
    - **Evidence:** facts a reviewer can check: hooks that ran on commit, measured numbers, commands with their result. Tests: "run in CI" with no local result.
    - **Checklist:** tick what applies; leave the rest unticked as written.
