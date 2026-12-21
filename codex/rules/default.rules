@@ -1,0 +1,5 @@
+prefix_rule(pattern = ["gh", "issue", "view"], decision = "allow", justification = "read the issue under review")
+prefix_rule(pattern = ["gh", "pr", ["view", "diff"]], decision = "allow", justification = "read the PR under review")
+prefix_rule(pattern = ["dart", "analyze"], decision = "allow", justification = "static analysis, read-only")
+prefix_rule(pattern = ["flutter", "analyze"], decision = "allow", justification = "static analysis, read-only")
+prefix_rule(pattern = ["orca", "orchestration", ["send", "reply", "ask"]], decision = "allow", justification = "report back to the orchestrator")
