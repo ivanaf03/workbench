@@ -21,9 +21,10 @@ The issue number. You are already in its worktree (`git branch --show-current` i
    - **Rules:** `personal-rules.md` and the repo `AGENTS.md` / `ai/` conventions. Tests rule in particular: flag trivial, duplicate or UI tests, and a bug fix without the regression test its issue asks for.
    - **Security:** secrets, auth, injection, data of other tenants.
 4. Verify, only for what the diff touches:
-   - Flutter: `dart analyze <touched lib/ and test/ paths>` and `flutter test <touched or directly related test files>`. If generated files are missing, run `dart run build_runner build --delete-conflicting-outputs` first.
-   - Python: `ruff check <paths>` and `pytest <related test files>`.
-   - Never the full suite, never emulators or devices.
+   - Flutter: `dart analyze <touched lib/ and test/ paths>`. If generated files are missing, run `dart run build_runner build --delete-conflicting-outputs` first.
+   - Python: `ruff check <paths>`.
+   - No tests: the build already ran the affected ones and CI runs the suite. Read the tests instead: can each one fail?
+   - Never emulators or devices.
    - If a command cannot run here (missing tool, sandbox), say so; do not guess its result.
 5. Every finding must be backed by a quoted line, a command result or a concrete failing scenario. Drop anything you cannot back. No style nits the linters already enforce.
 

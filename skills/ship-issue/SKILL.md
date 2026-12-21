@@ -23,7 +23,7 @@ The user's own end-to-end flow: requirement → issue → `solve-issue` → user
 
 ## What not to run
 
-Tests, emulators, manual checks, `verify-before-push` and `solve-issue` Phase 3 step 3 run only when the user asks in this session. Tests run in CI. Pre-commit hooks run on each commit as they are; a hook failure is fixed and committed, not skipped.
+Before the hand-back, run once only the tests the change affects: the test files of each changed source file, the changed test files and the tests that import what changed (`flutter test <files>` / `pytest <files>`). A failure is fixed and committed. The full suite, coverage, emulators, manual checks, `verify-before-push` and `solve-issue` Phase 3 step 3 run only when the user asks in this session; CI runs the full suite. Pre-commit hooks run on each commit as they are; a hook failure is fixed and committed, not skipped.
 
 Writing tests follows the **Tests** section of `~/Desktop/Innogando/workbench/personal-rules.md`: no trivial or duplicate tests, no UI tests, and "no new tests" is a valid plan.
 
@@ -37,7 +37,7 @@ Commits: <sha> <subject> (one per line)
 Changed: <files, one line>
 Done when: <each criterion: met / not met / needs CI>
 Decisions: <non-obvious choices, one line each>
-Not run: tests, analyze (CI runs them)
+Tests: <files run>: <N passed | failures>. Full suite in CI
 Blockers: <none | what>
 ```
 
@@ -59,7 +59,7 @@ Blockers: <none | what>
 | Mistake | Instead |
 |---|---|
 | Adding a test per change, or to keep coverage up | Only tests that catch a nameable regression (personal-rules **Tests**). |
-| Running `flutter test` / `pytest` "to be safe" | Not run. Say "tests run in CI" in the hand-back and Evidence. |
+| Running the full suite "to be safe", or no tests at all | Only the affected test files, once. Report them in the hand-back and Evidence; the full suite runs in CI. |
 | Pushing right after the last commit because `solve-issue` Phase 4 says so | Step 5 stops first. Push only after the user's OK. |
 | Filing the issue straight from the requirement | Show the draft, wait, then file. |
 | Counting on `Closes #N` or the linked branch to link the PR | Run `link-pr` after `gh pr create`. |
