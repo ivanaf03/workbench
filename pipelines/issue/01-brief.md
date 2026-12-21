@@ -8,8 +8,8 @@
 | Writing | `../rumi-app/ai/shared/context/issue-writing.md` | full | issue form |
 
 ## Process
-1. Requirement vague or a new idea: superpowers:brainstorming until scope is clear. Precise requirement: skip.
-2. Draft the issue. Its **What** is written so it can serve as the plan (files, approach, decisions).
+1. Interview the user (personal-rules **Bar and doubts**) until no question is open, even when the requirement looks precise. A vague requirement or new idea: superpowers:brainstorming drives the interview.
+2. Draft the issue from the answers, with no decision of your own left unasked. Its **What** is written so it can serve as the plan (files, approach, decisions).
 3. Checkpoint: show the draft and stop.
 4. On approval: `gh issue create --assignee @me`.
 5. `bin/run <repo> <N> stage=plan`. If the **What** is already the plan, write it to `runs/<repo>-<N>/plan.md` and go to `03-build.md`; otherwise `02-plan.md`.
